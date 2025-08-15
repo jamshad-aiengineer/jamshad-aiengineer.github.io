@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jamshad Sultan — Senior ML & Generative AI Engineer</title>
+  <meta name="description" content="Senior Machine Learning & Generative AI Engineer with 7+ years experience delivering enterprise AI/LLM systems across telecom, healthcare, insurance, retail, and cybersecurity." />
+  <meta name="theme-color" content="#7c3aed" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Jamshad Sultan — Senior ML & Generative AI Engineer" />
+  <meta property="og:description" content="Agentic AI, RAG, multi-agent systems, MLOps at scale." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- TailwindCSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Inter","system-ui","-apple-system","Segoe UI","Roboto","Arial","sans-serif"] },
+          colors: {
+            brand:  { DEFAULT:'#3B82F6', soft:'#60A5FA', dark:'#2563EB' },
+            accent: { DEFAULT:'#14B8A6', soft:'#2DD4BF', dark:'#0D9488' },
+            primary:{ DEFAULT:'#1E293B', soft:'#334155', dark:'#0F172A' },
+            secondary:{ DEFAULT:'#64748B', soft:'#94A3B8' },
+            // category hues
+            cat: {
+              llm:'#6366F1',
+              vision:'#22D3EE',
+              ts:'#10B981',
+              rag:'#8B5CF6',
+              multimodal:'#E879F9',
+              agents:'#14B8A6',
+              mlops:'#38BDF8',
+              rec:'#F59E0B',
+              analytics:'#F43F5E',
+              security:'#F97316'
+            }
+          },
+          boxShadow:{
+            soft:'0 10px 30px -12px rgba(59,130,246,0.25)',
+            glow:'0 0 20px rgba(59,130,246,0.30)',
+            card:'0 4px 6px -1px rgba(0,0,0,0.1),0 2px 4px -1px rgba(0,0,0,0.06)'
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* Professional dark theme background */
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+      color: #f8fafc;
+    }
+    #aurora { position: fixed; inset: 0; z-index: -1; pointer-events: none; mix-blend-mode: screen; opacity:.6; }
+    #bg3d   { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
+
+    /* Enhanced glass cards */
+    .glass {
+      background: linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,.05));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+    .glass-border { border: 1px solid rgba(255,255,255,.1); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+
+    .tilt { transform-style: preserve-3d; will-change: transform; transition: transform 150ms ease; }
+
+    section[id] { scroll-margin-top: 100px; }
+    section { padding-top: 2rem; }
+
+    /* ---------- CATEGORY BADGES (muted by default) ---------- */
+    .project-badge{
+      display:inline-block;padding:2px 10px;border-radius:9999px;
+      font-size:.75rem;font-weight:700;letter-spacing:.02em;color:#E5E7EB;
+      border:1px solid rgba(255,255,255,.14); margin-right:.5rem;
+    }
+    :root{
+      --tint-muted: 15%;
+      --tint-strong: 22%;
+    }
+    .badge-llm{ background: color-mix(in oklab, #6366F1 var(--tint-strong), transparent); border-color:#6366F166; }
+    .badge-rag{ background: color-mix(in oklab, #8B5CF6 var(--tint-strong), transparent); border-color:#8B5CF666; }
+    .badge-agents{ background: color-mix(in oklab, #14B8A6 var(--tint-strong), transparent); border-color:#14B8A666; }
+
+    .badge-vision{ background: color-mix(in oklab, #22D3EE var(--tint-muted), transparent); border-color:#22D3EE33; }
+    .badge-timeseries{ background: color-mix(in oklab, #10B981 var(--tint-muted), transparent); border-color:#10B98133; }
+    .badge-multimodal{ background: color-mix(in oklab, #E879F9 var(--tint-muted), transparent); border-color:#E879F933; }
+    .badge-mlops{ background: color-mix(in oklab, #38BDF8 var(--tint-muted), transparent); border-color:#38BDF833; }
+    .badge-recommendation{ background: color-mix(in oklab, #F59E0B var(--tint-muted), transparent); border-color:#F59E0B33; }
+    .badge-analytics{ background: color-mix(in oklab, #F43F5E var(--tint-muted), transparent); border-color:#F43F5E33; }
+    .badge-security{ background: color-mix(in oklab, #F97316 var(--tint-muted), transparent); border-color:#F9731633; }
+
+    /* ---------- CATEGORY GLOWS ---------- */
+    .glow{ position:absolute; width:12rem; height:12rem; filter:blur(28px); border-radius:9999px; opacity:.18; right:-6rem; top:-6rem; }
+    .glow-llm{ background:#6366F1; opacity:.24; }
+    .glow-rag{ background:#8B5CF6; opacity:.24; }
+    .glow-agents{ background:#14B8A6; opacity:.24; }
+    .glow-vision{ background:#22D3EE; }
+    .glow-ts{ background:#10B981; }
+    .glow-multimodal{ background:#E879F9; }
+    .glow-mlops{ background:#38BDF8; }
+    .glow-rec{ background:#F59E0B; }
+    .glow-analytics{ background:#F43F5E; }
+    .glow-security{ background:#F97316; }
+
+    /* ---------- CARD HOVER EMPHASIS FOR TOP 3 ---------- */
+    .card-boost{ transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+    .card-boost:hover{ transform: translateY(-2px); }
+    .card-accent::before{
+      content:""; position:absolute; left:0; top:0; height:3px; width:100%; opacity:.9;
+    }
+    .card-llm:hover{ box-shadow: 0 0 0 1px #6366F173, 0 8px 28px -12px #6366F14d; }
+    .card-rag:hover{ box-shadow: 0 0 0 1px #8B5CF673, 0 8px 28px -12px #8B5CF64d; }
+    .card-agents:hover{ box-shadow: 0 0 0 1px #14B8A673, 0 8px 28px -12px #14B8A64d; }
+    .card-llm.card-accent::before{ background: linear-gradient(90deg,#6366F1,#60A5FA); }
+    .card-rag.card-accent::before{ background: linear-gradient(90deg,#8B5CF6,#A78BFA); }
+    .card-agents.card-accent::before{ background: linear-gradient(90deg,#14B8A6,#2DD4BF); }
+
+    /* Filter buttons active styling for top 3 */
+    button.active[data-filter="llm"]{ border-color:#3B82F680; background:#3B82F614; }
+    button.active[data-filter="rag"]{ border-color:#8B5CF680; background:#8B5CF614; }
+    button.active[data-filter="agents"]{ border-color:#14B8A680; background:#14B8A614; }
+  </style>
+
+  <!-- JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jamshad Sultan",
+    "jobTitle": "Senior Machine Learning & Generative AI Engineer",
+    "address": {"@type":"PostalAddress","streetAddress":"KOYAMA CT","addressLocality":"Sacramento","addressRegion":"CA","addressCountry":"US"},
+    "email": "mailto:jamshadsultan01@gmail.com",
+    "url": "https://your-portfolio-domain.com",
+    "sameAs": [
+      "https://github.com/jamshad-aiengineer",
+      "https://www.linkedin.com/in/jamshad-aiengineer"
+    ]
+  }
+  </script>
+</head>
+<body class="font-sans antialiased">
+  <canvas id="aurora"></canvas>
+  <div id="bg3d" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-primary-dark/80 glass-border border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="text-lg font-extrabold tracking-tight">Jamshad <span class="text-brand">Sultan</span></a>
+      <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-300">
+        <a class="hover:text-brand-soft" href="#about">About</a>
+        <a class="hover:text-brand-soft" href="#skills">Skills</a>
+        <a class="hover:text-brand-soft" href="#experience">Experience</a>
+        <a class="hover:text-brand-soft" href="#projects">Projects</a>
+        <a class="hover:text-brand-soft" href="#education">Education</a>
+        <a class="hover:text-brand-soft" href="#certs">Certifications</a>
+        <a class="hover:text-brand-soft" href="#contact">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="scheduleMeeting" class="md:inline-flex hidden items-center gap-2 px-4 py-2 rounded-xl bg-brand text-white shadow-soft hover:bg-brand-dark transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>Schedule Meeting</span>
+        </button>
+        <button id="openMenu" class="md:hidden inline-flex p-2 rounded-lg hover:bg-white/5" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden glass glass-border">
+      <div class="max-w-6xl mx-auto px-4 py-3">
+        <div class="grid grid-cols-2 gap-3 text-sm text-slate-300 mb-3">
+          <a class="hover:text-brand-soft" href="#about">About</a>
+          <a class="hover:text-brand-soft" href="#skills">Skills</a>
+          <a class="hover:text-brand-soft" href="#experience">Experience</a>
+          <a class="hover:text-brand-soft" href="#projects">Impact Projects</a>
+          <a class="hover:text-brand-soft" href="#education">Education</a>
+          <a class="hover:text-brand-soft" href="#certs">Certifications</a>
+          <a class="hover:text-brand-soft" href="#contact">Contact</a>
+        </div>
+        <button id="scheduleMeetingMobile" class="w-full px-4 py-2 rounded-xl bg-brand text-white shadow-soft hover:bg-brand-dark transition flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>Schedule Meeting</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="max-w-6xl mx-auto px-4 pt-14 pb-10 md:pb-16">
+    <div class="grid md:grid-cols-2 items-center gap-10">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand-soft text-xs font-semibold border border-brand/20">US Citizen • Sacramento, CA • Open to consulting & leadership</div>
+        <h1 class="mt-4 text-3xl md:text-5xl font-extrabold leading-tight">
+          Senior Machine Learning & <span class="text-brand">Generative AI</span> Engineer
+        </h1>
+        <p class="mt-4 text-slate-300 text-lg">
+          7+ years building enterprise AI/LLM systems across telecom, healthcare, insurance, retail, and cybersecurity. I specialize in
+          <strong>Agentic AI</strong>, <strong>RAG</strong>, and <strong>multi-agent orchestration</strong> from research to production.
+        </p>
+        <div class="mt-4 text-sm text-slate-300">
+          <ul class="space-y-1">
+            <li>• RAG pipeline (FAISS/Pinecone) → <strong>structured 900GB</strong> enterprise data</li>
+            <li>• Generative Recommenders → <strong>+30% retail sales</strong></li>
+            <li>• LLM automation (ComfortDelGro) → <strong>$6.5M annual savings</strong></li>
+            <li>• BERT SMS threat classifier (97% acc) → <strong>37% scam reduction</strong>, <strong>$60M/yr</strong> saved</li>
+            <li>• Conversational LLM Agent → <strong>+40% teacher productivity</strong>, workflow automation</li>
+            <li>• Real-time churn prediction → <strong>+35% retention</strong></li>
+            
+          </ul>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#projects" class="px-4 py-2 rounded-xl bg-brand text-white hover:bg-brand-dark shadow-soft transition-all duration-200 hover:scale-105">View Impact</a>
+          <a href="mailto:jamshadsultan01@gmail.com" class="px-4 py-2 rounded-xl glass glass-border hover:border-brand hover:bg-white/5 transition-all duration-200">Email</a>
+          <a href="https://github.com/jamshad-aiengineer" target="_blank" class="px-4 py-2 rounded-xl glass glass-border hover:border-brand hover:bg-white/5 transition-all duration-200">GitHub</a>
+          <a href="https://www.linkedin.com/in/jamshad-aiengineer" target="_blank" class="px-4 py-2 rounded-xl glass glass-border hover:border-brand hover:bg-white/5 transition-all duration-200">LinkedIn</a>
+          <a href="https://drive.google.com/file/d/1IFBW8aqr5712PYY-1YKZh1xlUQS3LPG1/view?usp=sharing" class="px-5 py-3 rounded-xl glass glass-border hover:border-brand hover:bg-white/5 transition-all duration-200">Resume</a>
+        </div>
+      </div>
+      <div class="md:justify-self-end">
+        <div class="relative rounded-2xl glass glass-border shadow-card overflow-hidden">
+          <div class="absolute -inset-6 bg-brand/10 blur-3xl rounded-full" aria-hidden="true"></div>
+          <div id="nn-wrap" class="relative w-full h-[360px] md:h-[440px]" aria-hidden="true"></div>
+          <div class="absolute bottom-3 left-3 text-[10px] uppercase tracking-wide text-secondary/90 bg-primary-dark/60 backdrop-blur px-2 py-1 rounded border border-white/10"> Neural Graph</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-bold">Summary</h2>
+    <p class="mt-4 text-slate-300 leading-relaxed">
+      Senior Machine Learning and Generative AI Engineer with 7+ years of experience and a Master’s in Data Science, having delivered 8 enterprise-grade AI/LLM applications across telecom, healthcare, insurance, retail, and cybersecurity. Specialized in creating intelligent Agentic AI systems that autonomously reason, plan, and act across evolving environments. Key achievements include leading development of a BERT-based SMS threat classifier (97% accuracy, 37% scam reduction, $60M annual savings), a Conversational LLM Agent that improved teacher productivity by 40%, and a scalable RAG pipeline (FAISS/Pinecone) organizing 900 GB of enterprise data. Increased retention by 35% via real-time churn prediction, boosted retail sales by 30% through Generative Recommenders, and delivered $6.5M annual savings through LLM automation for ComfortDelGro.
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-bold">Skills</h2>
+    <div class="mt-6 grid md:grid-cols-2 gap-6">
+      <div class="p-6 rounded-2xl glass glass-border tilt">
+        <h3 class="font-semibold">Hard Skills</h3>
+        <ul class="mt-3 text-sm text-slate-200 space-y-2 list-disc list-inside">
+          <li><strong>ML/AI:</strong> Supervised/Unsupervised, Deep Learning, NLP, Computer Vision</li>
+          <li><strong>Generative AI:</strong> LangChain, CrewAI, Autogen, RAG, AI Agents, LlamaIndex, LangGraph, <strong>N8N</strong> , <strong>Model Context Protocol (MCP)</strong></li>
+          <li><strong>Vector/Ranking:</strong> FAISS, Pinecone, Milvus, Azure Search AI, Ranking</li>
+          <li><strong>Frameworks:</strong> TensorFlow, PyTorch, Keras, scikit-learn, Hugging Face, OpenCV</li>
+          <li><strong>Data:</strong> Pandas, NumPy, Dask, Spark; SQL, MongoDB, Kafka</li>
+          <li><strong>Cloud & Big Data:</strong> AWS (SageMaker, EC2, S3), GCP, Azure, Hadoop</li>
+          <li><strong>Deployment:</strong> Docker, Kubernetes, Flask, FastAPI, TF Serving</li>
+          <li><strong>DevOps/ML Ops:</strong> Jenkins, Git, MLflow, Airflow, Kubernetes</li>
+          <li><strong>Languages:</strong> Python, R, Java, C++</li>
+          <li><strong>Agile:</strong> Scrum, Kanban, CI/CD pipelines</li>
+        </ul>
+      </div>
+      <div class="p-6 rounded-2xl glass glass-border tilt">
+        <h3 class="font-semibold">Soft Skills</h3>
+        <ul class="mt-3 text-sm text-slate-200 space-y-2 list-disc list-inside">
+          <li>Effective Communication & Articulation</li>
+          <li>Teamwork & Collaboration</li>
+          <li>Empathy & Emotional Intelligence</li>
+          <li>Creativity & Innovation</li>
+          <li>Continuous Learning & Skill Development</li>
+          <li>Client-Centric Mindset & Customer Service</li>
+          <li>Analytical Thinking & Problem Solving</li>
+          <li>Conflict Resolution & Leadership</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-bold">Experience</h2>
+    <div class="mt-6 grid md:grid-cols-2 gap-6">
+      <article class="p-6 rounded-2xl glass glass-border tilt">
+        <div class="flex items-center justify-between"><h3 class="font-semibold">Senior AI/ML Engineer — Generative AI</h3><span class="text-xs text-slate-400">Miles IT · Jul 2022 — Present · Remote</span></div>
+        <ul class="mt-3 text-sm text-slate-200 space-y-2 list-disc list-inside">
+          <li>Orchestrated RAG, LLM, and agent workflows with n8n, reducing ops overhead by <strong>35%</strong>.</li>
+          <li>Built MCP-enabled AI assistant for dynamic API retrieval, improving data accuracy by <strong>28%</strong>.</li>
+          <li>Developed RAG pipelines (LangChain, FAISS, Pinecone, Azure OpenAI), cutting retrieval time by <strong>65%</strong> for 900GB+ data.</li>
+          <li>Deployed Crew AI & LangGraph agents for multi-step reasoning, reducing manual workload by <strong>40%</strong>.</li>
+          <li>Fine-tuned/deployed LLaMA, GPT-3.5/4, and custom LLMs, boosting accuracy by <strong>22%</strong>.</li>
+          <li>Integrated hybrid RAG chatbots in SaaS, raising customer satisfaction by <strong>35%</strong>.</li>
+          <li>Created multimodal AI assistants (LLM + OpenCV/Mediapipe), halving manual review time.</li>
+          <li>Implemented LLMOps with CI/CD, MLflow, and containers, accelerating releases by <strong>30%</strong>.</li>
+          <li>Optimized models (quantization, pruning, distillation), halving inference time.</li>
+          <li>Mentored teams on prompt engineering and agent workflows, improving delivery speed by <strong>25%</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="p-6 rounded-2xl glass glass-border tilt">
+        <div class="flex items-center justify-between"><h3 class="font-semibold">Senior Machine Learning Engineer</h3><span class="text-xs text-slate-400">Krogar · Jan 2019 — Jun 2022 · Remote</span></div>
+        <ul class="mt-3 text-sm text-slate-200 space-y-2 list-disc list-inside">
+          <li>Recommendation engine (CF + MF) → <strong>$1M revenue</strong>, higher engagement</li>
+          <li>Predictive maintenance (ARIMA/Prophet) → fewer failures, lower costs</li>
+          <li>Anomaly detection (RF/GBM) → improved reliability</li>
+          <li>ETL from Redshift & Snowflake → <strong>−25% query latency</strong></li>
+          <li>Dockerized models on K8s → low-latency inference for 10M+ tx/day</li>
+          <li>KPIs/analytics pipeline → impact tracking with Python/Pandas</li>
+          <li>Conversational NLP (Word2Vec/GloVe) → interactive app features</li>
+          <li>A/B testing with product teams → improved rollout efficacy</li>
+          <li>Model governance, reproducibility & bias detection → GDPR compliance</li>
+        </ul>
+      </article>
+
+      <article class="p-6 rounded-2xl glass glass-border tilt md:col-span-2">
+        <div class="flex items-center justify-between"><h3 class="font-semibold">Software Engineer</h3><span class="text-xs text-slate-400">UnitedHealthCare · Oct 2016 — Dec 2018</span></div>
+        <ul class="mt-3 text-sm text-slate-200 space-y-2 list-disc list-inside">
+          <li>Invoice classification (scikit-learn) → <strong>−30% processing time</strong></li>
+          <li>Automated labeling with AWS CloudSearch → <strong>−50% manual effort</strong></li>
+          <li>Audited Critical Data Elements → <strong>−20% inconsistencies</strong></li>
+          <li>Custom NLP for document analysis → <strong>+40% analysis speed</strong></li>
+          <li>Big-data ingestion into Hadoop (Flume/Sqoop/Hive) → <strong>+25% ingestion speed</strong></li>
+          <li>Agile cross-functional delivery → <strong>+15% dev cycle speed</strong></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Impact Projects -->
+  <section id="projects" class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-bold">Featured Projects</h2>
+    
+    <!-- Project Filters -->
+    <div class="mt-6 mb-8 flex flex-wrap gap-2">
+      <button class="px-4 py-2 rounded-full glass glass-border hover:bg-brand/10 hover:border-brand/30 transition-all duration-200 active bg-brand/10 border-brand/30" data-filter="all">All Projects</button>
+      <button data-filter="llm" class="px-4 py-2 rounded-full glass glass-border hover:bg-brand/10 hover:border-brand/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50">LLM Fine-tuning</button>
+      <button data-filter="vision" class="px-4 py-2 rounded-full glass glass-border hover:bg-brand/10 hover:border-brand/30">Computer Vision</button>
+      <button data-filter="timeseries" class="px-4 py-2 rounded-full glass glass-border hover:bg-brand/10 hover:border-brand/30">Time Series</button>
+      <button data-filter="rag" class="px-4 py-2 rounded-full glass glass-border hover:bg-brand/10 hover:border-brand/30 focus:outline-none focus:ring-2 focus:ring-violet-500/50">RAG Systems</button>
+      <button data-filter="multimodal" class="px-4 py-2 rounded-full glass glass-border hover:bg-brand/10 hover:border-brand/30">Multimodal AI</button>
+      <button data-filter="agents" class="px-4 py-2 rounded-full glass glass-border hover:bg-brand/10 hover:border-brand/30 focus:outline-none focus:ring-2 focus:ring-teal-500/50">AI Agents</button>
+      <button data-filter="mlops" class="px-4 py-2 rounded-full glass glass-border hover:bg-brand/10 hover:border-brand/30">MLOps</button>
+      <button data-filter="recommendation" class="px-4 py-2 rounded-full glass glass-border hover:bg-brand/10 hover:border-brand/30">Recommendation</button>
+      <button data-filter="analytics" class="px-4 py-2 rounded-full glass glass-border hover:bg-brand/10 hover:border-brand/30">Analytics</button>
+      <button data-filter="security" class="px-4 py-2 rounded-full glass glass-border hover:bg-brand/10 hover:border-brand/30">Security</button>
+    </div>
+    
+    <div class="mt-6 grid md:grid-cols-2 gap-6" id="projectsGrid">
+      <!-- 1️⃣ Agile AI Agents for Automated Task Management (n8n + RAG/LLM/Agents Automation Workflow) -->
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="agents">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-agents">Agents</span>
+          <span class="text-xs text-secondary">n8n Orchestration</span>
+        </div>
+        <h3 class="text-lg font-semibold">Agile AI Agents for Automated Task Management</h3>
+        <p class="mt-2 text-sm text-slate-200">Integrated n8n with RAG, LLM, and agent workflows for seamless multi-service orchestration and automation.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> n8n, CrewAI, LangGraph, OpenAI, RAG, LLM, Workflow Automation</p>
+          <p><strong>Impact:</strong> Reduced ops overhead by 35% via unified agent-driven pipelines.</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/agile-ai-agents" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <!-- 2️⃣ AI Agent for Task Automation and Workflow Simplification (MCP-Enabled AI Assistant) -->
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="agents">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-agents">Agents</span>
+          <span class="text-xs text-secondary">MCP + Multi-API</span>
+        </div>
+        <h3 class="text-lg font-semibold">AI Agent for Task Automation and Workflow Simplification</h3>
+        <p class="mt-2 text-sm text-slate-200">MCP-enabled AI assistant dynamically queries multiple APIs/services within agent workflows for accurate, automated data retrieval.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> MCP, CrewAI, OpenAI, API Integration, Agent Orchestration</p>
+          <p><strong>Impact:</strong> Improved data accuracy by 28%, reduced manual lookup times.</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/ai-agent-task-automation" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <!-- Remaining agent projects, then rest as before -->
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="agents">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-agents">Agents</span>
+          <span class="text-xs text-secondary">Idea Suggester</span>
+        </div>
+        <h3 class="text-lg font-semibold">AI Automation Idea Suggester</h3>
+        <p class="mt-2 text-sm text-slate-200">AI-powered tool that suggests automation ideas and opportunities for business process optimization.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> AI Analysis, Process Optimization, Suggestion Engine</p>
+          <p><strong>Impact:</strong> Process optimization, automation discovery</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/ai_automation_suggester" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <!-- RAG -->
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="rag">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-rag">RAG</span>
+          <span class="text-xs text-secondary">Production</span>
+        </div>
+        <h3 class="text-lg font-semibold">RAG Pipeline with FAISS & Azure</h3>
+        <p class="mt-2 text-sm text-slate-200">Production-ready RAG pipeline with FAISS vector search and Azure OpenAI integration for enterprise applications.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> FAISS, Azure OpenAI, LangChain, FastAPI</p>
+          <p><strong>Impact:</strong> Enterprise-grade, scalable retrieval</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/RAG-Pipeline-with-FAISS-and-Azure-OpenAI" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="rag">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-rag">RAG</span>
+          <span class="text-xs text-secondary">LangChain</span>
+        </div>
+        <h3 class="text-lg font-semibold">RAG Pipeline with LangChain</h3>
+        <p class="mt-2 text-sm text-slate-200">RAG pipeline implementation using LangChain and embeddings for document retrieval and question answering.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> LangChain, Embeddings, Vector Search</p>
+          <p><strong>Impact:</strong> Document retrieval, Q&A systems</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/rag-pipeline" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <!-- LLM Fine-tuning -->
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="llm">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-llm">LLM</span>
+          <span class="text-xs text-secondary">Fine-tuning</span>
+        </div>
+        <h3 class="text-lg font-semibold">LLaMA Fine-Tuning Framework</h3>
+        <p class="mt-2 text-sm text-slate-200">Comprehensive framework for fine-tuning and deploying LLaMA models with LoRA, QLoRA, and advanced optimization techniques.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> PyTorch, Transformers, LoRA, QLoRA, PEFT</p>
+          <p><strong>Impact:</strong> 100+ model support, research-grade implementation</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/LLaMA" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <!-- Chatbots (AI Chatbot for Coffee Shop, Multimodal AI Chatbot) -->
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="agents">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-agents">Agents</span>
+          <span class="text-xs text-secondary">Coffee Shop</span>
+        </div>
+        <h3 class="text-lg font-semibold">AI Chatbot for Coffee Shop</h3>
+        <p class="mt-2 text-sm text-slate-200">AI chatbot application for coffee shop ordering system with natural language processing and order management.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> NLP, Chatbot, Order Management</p>
+          <p><strong>Impact:</strong> Automated ordering, customer service</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/AI-Chatbot-for-Coffee-Shop-App" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="multimodal">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-multimodal">Multimodal</span>
+          <span class="text-xs text-secondary">Vision + Text</span>
+        </div>
+        <h3 class="text-lg font-semibold">Multimodal AI Chatbot</h3>
+        <p class="mt-2 text-sm text-slate-200">Advanced chatbot with vision and text capabilities, supporting image analysis and natural language conversations.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> GPT-4V, Vision Transformers, Streamlit</p>
+          <p><strong>Impact:</strong> Image understanding, contextual responses</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/multimodal-chatbot" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <!-- Rest (Vision, Time Series, MLOps, Recommendation, Analytics, Security, etc.) -->
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="vision">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-vision">Vision</span>
+          <span class="text-xs text-secondary">Pose Detection</span>
+        </div>
+        <h3 class="text-lg font-semibold">AI Fitness Trainer</h3>
+        <p class="mt-2 text-sm text-slate-200">AI-powered fitness trainer with real-time pose detection, exercise form analysis, and personalized workout recommendations.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> OpenCV, MediaPipe, TensorFlow, React</p>
+          <p><strong>Impact:</strong> Real-time pose analysis, form correction</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/AI-Fitness-Trainer" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="timeseries">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-timeseries">Time Series</span>
+          <span class="text-xs text-secondary">Forecasting</span>
+        </div>
+        <h3 class="text-lg font-semibold">Chronos Time Series Forecasting</h3>
+        <p class="mt-2 text-sm text-slate-200">Long-term time series forecasting using Amazon's Chronos model with advanced preprocessing and evaluation metrics.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> Chronos, PyTorch, Pandas, Scikit-learn</p>
+          <p><strong>Impact:</strong> Long-term forecasting, multiple horizons</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/chronos-forecasting" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="timeseries">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-timeseries">Time Series</span>
+          <span class="text-xs text-secondary">Transformer</span>
+        </div>
+        <h3 class="text-lg font-semibold">Transformer Time Series Forecasting</h3>
+        <p class="mt-2 text-sm text-slate-200">Transformer-based model for long-term time series forecasting with attention mechanisms and advanced architectures.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> Transformers, PyTorch, Attention Mechanisms</p>
+          <p><strong>Impact:</strong> Long-term predictions, attention-based modeling</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/transformer-based-model-for-long-term-time-series-forecasting" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="mlops">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-mlops">MLOps</span>
+          <span class="text-xs text-secondary">Pipeline</span>
+        </div>
+        <h3 class="text-lg font-semibold">Diamond Price Prediction MLflow</h3>
+        <p class="mt-2 text-sm text-slate-200">Complete MLOps pipeline with Diamond Price Prediction using MLflow, DVC, Airflow, and Azure integration.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> MLflow, DVC, Airflow, Docker, Azure ACR</p>
+          <p><strong>Impact:</strong> 70% faster deployments, automated CI/CD</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/Diamond-Price-Prediction-with-MLflow" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="mlops">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-mlops">MLOps</span>
+          <span class="text-xs text-secondary">CI/CD</span>
+        </div>
+        <h3 class="text-lg font-semibold">ML Pipeline with CI/CD</h3>
+        <p class="mt-2 text-sm text-slate-200">Complete ML pipeline with CI/CD integration, tracking, and deployment automation for production ML systems.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> CI/CD, MLflow, Docker, Kubernetes</p>
+          <p><strong>Impact:</strong> Automated deployments, production ML</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/ML-Pipeline" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="recommendation">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-recommendation">Recommendation</span>
+          <span class="text-xs text-secondary">RAG-based</span>
+        </div>
+        <h3 class="text-lg font-semibold">Car Recommendation System</h3>
+        <p class="mt-2 text-sm text-slate-200">RAG-based car recommendation system with semantic search and personalized suggestions based on user preferences.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> RAG, Vector Search, FastAPI, React</p>
+          <p><strong>Impact:</strong> Personalized recommendations, semantic matching</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/car-recommendation-rag" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="vision">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-vision">OCR</span>
+          <span class="text-xs text-secondary">Discord Bot</span>
+        </div>
+        <h3 class="text-lg font-semibold">OCR Discord Bot</h3>
+        <p class="mt-2 text-sm text-slate-200">Discord bot for image text extraction using OCR technology with real-time processing and text recognition.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> Tesseract OCR, Discord.py, OpenCV</p>
+          <p><strong>Impact:</strong> Real-time text extraction, Discord integration</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/Discord-Bot-OCR" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="analytics">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-analytics">Analytics</span>
+          <span class="text-xs text-secondary">Churn Prediction</span>
+        </div>
+        <h3 class="text-lg font-semibold">Customer Churn Prediction</h3>
+        <p class="mt-2 text-sm text-slate-200">Advanced customer churn prediction model for credit card services with feature engineering and ensemble methods.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> Scikit-learn, XGBoost, Feature Engineering</p>
+          <p><strong>Impact:</strong> 35% retention improvement, early warning system</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/Churn-Prediction-Credit-Card" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="analytics">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-analytics">Analytics</span>
+          <span class="text-xs text-secondary">Energy Forecasting</span>
+        </div>
+        <h3 class="text-lg font-semibold">Electricity Demand Forecasting</h3>
+        <p class="mt-2 text-sm text-slate-200">Energy demand forecasting model for electricity consumption prediction using time series analysis and ML techniques.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> Time Series, Energy Analytics, ML Models</p>
+          <p><strong>Impact:</strong> Energy optimization, demand planning</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/Energy_Demand_Forecasting" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+      <article class="group relative p-6 rounded-2xl glass glass-border overflow-hidden tilt" data-category="security">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="project-badge badge-security">Security</span>
+          <span class="text-xs text-secondary">Fraud Detection</span>
+        </div>
+        <h3 class="text-lg font-semibold">Credit Card Fraud Detection</h3>
+        <p class="mt-2 text-sm text-slate-200">Real-time credit card fraud detection system using machine learning with high accuracy and low false positives.</p>
+        <div class="mt-3 text-xs text-slate-400 space-y-1">
+          <p><strong>Tech:</strong> Isolation Forest, Random Forest, Anomaly Detection</p>
+          <p><strong>Impact:</strong> High accuracy detection, real-time processing</p>
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/jamshad-aiengineer/credit-Card-Fraud-Detection" target="_blank" class="text-accent hover:underline">GitHub</a>
+        </div>
+      </article>
+        </div>
+  </section>
+
+  <!-- Education & Certifications -->
+  <section id="education" class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-bold">Education</h2>
+    <div class="mt-6 grid md:grid-cols-2 gap-6">
+      <div class="p-6 rounded-2xl glass glass-border">
+        <h3 class="font-semibold">Master’s Degree — Data Science</h3>
+        <p class="mt-2 text-slate-300 text-sm">California State University, Sacramento</p>
+        </div>
+      <div class="p-6 rounded-2xl glass glass-border">
+        <h3 class="font-semibold">Bachelor’s Degree — Computer Science</h3>
+        <p class="mt-2 text-slate-300 text-sm">San Diego State University</p>
+        </div>
+        </div>
+  </section>
+
+  <section id="certs" class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-bold">Certifications</h2>
+    <div class="mt-6 grid md:grid-cols-2 gap-6">
+      <div class="p-6 rounded-2xl glass glass-border">
+        <ul class="text-slate-200 text-sm space-y-2 list-disc list-inside">
+          <li>Microsoft Azure Certified Artificial Intelligence Fundamentals</li>
+          <li>Microsoft Azure Certified Data Fundamentals</li>
+          <li>Machine Learning Specialization — University of Washington</li>
+          <li>MLOps Specialization — Deeplearning.ai</li>
+          <li>Deep Learning Specialization — Deeplearning.ai</li>
+          <li>Data Science Specialization — University of Michigan</li>
+        </ul>
+        </div>
+      <div class="p-6 rounded-2xl glass glass-border">
+        <h3 class="font-semibold">Professional Details</h3>
+        <ul class="text-slate-200 text-sm space-y-2 list-disc list-inside">
+          <li>Address: KOYAMA CT, Sacramento, CA</li>
+          <li>Visa Status: US Citizen</li>
+          <li>Email: <a class="text-accent hover:underline" href="mailto:jamshadsultan01@gmail.com">jamshadsultan01@gmail.com</a></li>
+          <li>GitHub: <a class="text-accent hover:underline" href="https://github.com/jamshad-aiengineer" target="_blank">github.com/jamshad-aiengineer</a></li>
+          <li>LinkedIn: <a class="text-accent hover:underline" href="https://www.linkedin.com/in/jamshad-aiengineer" target="_blank">linkedin.com/in/jamshad-aiengineer</a></li>
+        </ul>
+        </div>
+        </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="rounded-3xl glass glass-border p-8 md:p-12 shadow-card border border-white/10">
+      <h2 class="text-2xl md:text-3xl font-bold">Let's build something great</h2>
+      <p class="mt-3 text-slate-300">Available for senior roles, technical leadership, and strategic consulting. I usually reply within 24 hours.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="mailto:jamshadsultan01@gmail.com" class="px-5 py-3 rounded-xl bg-brand text-white hover:bg-brand-dark shadow-soft transition-all duration-200 hover:scale-105">Email</a>
+        <a href="https://github.com/jamshad-aiengineer" target="_blank" class="px-5 py-3 rounded-xl glass glass-border hover:border-brand hover:bg-white/5 transition-all duration-200">GitHub</a>
+        <a href="https://www.linkedin.com/in/jamshad-aiengineer" target="_blank" class="px-5 py-3 rounded-xl glass glass-border hover:border-brand hover:bg-white/5 transition-all duration-200">LinkedIn</a>
+        <a href="https://drive.google.com/file/d/1IFBW8aqr5712PYY-1YKZh1xlUQS3LPG1/view?usp=sharing" class="px-5 py-3 rounded-xl glass glass-border hover:border-brand hover:bg-white/5 transition-all duration-200">Resume</a>
+        </div>
+        </div>
+  </section>
+
+  <footer class="py-10 border-t border-white/10 bg-primary-dark/20">
+    <div class="max-w-6xl mx-auto px-4 text-sm text-slate-400 flex flex-col md:flex-row items-center justify-between gap-3">
+      <p>© <span id="year"></span> Jamshad Sultan. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <a href="#home" class="hover:text-brand">Back to top ↑</a>
+        </div>
+        </div>
+  </footer>
+
+  <!-- Three.js + GSAP -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <script>
+    // Mobile menu toggle
+    const btn = document.getElementById('openMenu');
+    const menu = document.getElementById('mobileMenu');
+    btn?.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+    // Smooth scrolling with header offset + active filter toggle
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const headerHeight = document.querySelector('header').offsetHeight;
+          const targetPosition = target.offsetTop - headerHeight - 20;
+          window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+          if (menu && !menu.classList.contains('hidden')) menu.classList.add('hidden');
+        }
+      });
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Schedule meeting
+    function openCalendar(){ window.open('https://calendar.app.google/GTTRg8nct8KmivCZ9','_blank'); }
+    document.getElementById('scheduleMeeting')?.addEventListener('click', openCalendar);
+    document.getElementById('scheduleMeetingMobile')?.addEventListener('click', ()=>{ openCalendar(); menu.classList.add('hidden'); });
+
+    // Project filtering
+    (function projectFilter(){
+      const filterButtons = document.querySelectorAll('[data-filter]');
+      const projectCards = document.querySelectorAll('[data-category]');
+      filterButtons.forEach(button=>{
+        button.addEventListener('click',()=>{
+          const filter = button.getAttribute('data-filter');
+          filterButtons.forEach(b=>b.classList.remove('active','bg-brand/10','border-brand/30'));
+          if(filter!=='all') button.classList.add('active','bg-brand/10','border-brand/30');
+          projectCards.forEach(card=>{
+            if(filter==='all' || card.getAttribute('data-category')===filter){
+              card.style.display='block';
+              card.style.animation='fadeIn 0.5s ease-in-out';
+            } else { card.style.display='none'; }
+          });
+        });
+      });
+    })();
+
+    // ===== Aurora shader on 2D canvas (lightweight) =====
+    (function aurora(){
+      const c=document.getElementById('aurora'); const ctx=c.getContext('2d');
+      function resize(){ c.width=innerWidth; c.height=innerHeight; }
+      window.addEventListener('resize', resize); resize();
+      let t=0; function draw(){
+        t+=0.003; const w=c.width,h=c.height; ctx.clearRect(0,0,w,h);
+        for(let i=0;i<5;i++){
+          const g=ctx.createLinearGradient(0,0,w,0);
+          g.addColorStop(0, `rgba(59,130,246,${0.06+(i*0.02)})`);
+          g.addColorStop(0.5, `rgba(16,185,129,${0.04+(i*0.02)})`);
+          g.addColorStop(1, `rgba(96,165,250,${0.06+(i*0.02)})`);
+          ctx.fillStyle=g; const y=h*0.15 + Math.sin(t+i)*h*0.08; const r=20+i*10; ctx.beginPath();
+          ctx.moveTo(0,y);
+          for(let x=0;x<=w;x+=r){ ctx.lineTo(x, y+Math.sin(t+x*0.002+i)*35); }
+          ctx.lineTo(w,h); ctx.lineTo(0,h); ctx.closePath(); ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      } draw();
+    })();
+
+    // ===== Decorative Three.js background =====
+    ;(function initBG(){
+      const container=document.getElementById('bg3d');
+      if(!container || !window.THREE) return;
+      const {innerWidth:W, innerHeight:H} = window;
+      const scene=new THREE.Scene();
+      const camera=new THREE.PerspectiveCamera(60,W/H,1,1000);
+      camera.position.set(0,18,70);
+      const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+      renderer.setSize(W,H);
+      Object.assign(renderer.domElement.style,{position:'fixed',inset:0,pointerEvents:'none'});
+      container.appendChild(renderer.domElement);
+      const gridGeo=new THREE.PlaneGeometry(300,300,60,60);
+      const gridMat=new THREE.MeshBasicMaterial({color:0x1e293b,wireframe:true,transparent:true,opacity:0.25});
+      const grid=new THREE.Mesh(gridGeo,gridMat); grid.rotation.x=-Math.PI/2.6; grid.position.y=-30; scene.add(grid);
+      const starCount=500; const positions=new Float32Array(starCount*3);
+      for(let i=0;i<starCount;i++){ positions[i*3]=(Math.random()*2-1)*140; positions[i*3+1]=Math.random()*60-10; positions[i*3+2]=(Math.random()*2-1)*140; }
+      const geometry=new THREE.BufferGeometry(); geometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
+      const material=new THREE.PointsMaterial({size:1.0,color:0x3b82f6,transparent:true,opacity:0.4});
+      const stars=new THREE.Points(geometry,material); scene.add(stars);
+      function onResize(){ renderer.setSize(window.innerWidth,window.innerHeight); camera.aspect=window.innerWidth/window.innerHeight; camera.updateProjectionMatrix(); }
+      window.addEventListener('resize', onResize);
+      (function animate(){ requestAnimationFrame(animate); stars.rotation.y+=0.0005; renderer.render(scene,camera); })();
+    })();
+
+    // ===== HERO: Interactive Neural Network =====
+    ;(function initNeuralNet(){
+      const wrap=document.getElementById('nn-wrap'); if(!wrap || !window.THREE) return;
+      const scene=new THREE.Scene();
+      const camera=new THREE.PerspectiveCamera(60,1,0.1,1000); camera.position.set(0,0,28);
+      const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio,2)); wrap.appendChild(renderer.domElement);
+      function resize(){ const {clientWidth:w,clientHeight:h} = wrap; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+      new ResizeObserver(resize).observe(wrap);
+      const light=new THREE.PointLight(0x3b82f6,1,120); light.position.set(20,15,30); scene.add(light);
+      scene.add(new THREE.AmbientLight(0x1e293b,0.6));
+
+      const nodeMat=new THREE.MeshPhongMaterial({ color:0x3b82f6, emissive:0x1e293b, shininess:90, transparent:true, opacity:0.95 });
+      const nodes=[], links=[];
+      const NODE_COUNT=34;
+      for(let i=0;i<NODE_COUNT;i++){
+        const g=new THREE.SphereGeometry(Math.random()*0.35+0.25,16,16);
+        const s=new THREE.Mesh(g,nodeMat.clone());
+        const r=9+Math.random()*4; const th=Math.random()*Math.PI*2; const ph=Math.acos(2*Math.random()-1);
+        s.position.set(r*Math.sin(ph)*Math.cos(th), r*Math.sin(ph)*Math.sin(th), r*Math.cos(ph));
+        scene.add(s); nodes.push(s);
+      }
+      const lineMat=new THREE.LineBasicMaterial({ color:0x10b981, transparent:true, opacity:0.75 });
+      function connect(a,b){ const geom=new THREE.BufferGeometry().setFromPoints([a.position,b.position]); const line=new THREE.Line(geom,lineMat); scene.add(line); links.push({line,a,b}); }
+      for(let i=0;i<nodes.length;i++){ for(let j=i+1;j<nodes.length;j++){ if(Math.random()<0.065) connect(nodes[i],nodes[j]); } }
+
+      const particleGeo=new THREE.SphereGeometry(0.12,8,8);
+      const particles=[];
+      for(let i=0;i<18;i++){ const p=new THREE.Mesh(particleGeo,new THREE.MeshBasicMaterial({color:0xffffff})); scene.add(p); const edge=links[Math.floor(Math.random()*links.length)]||null; particles.push({p,t:Math.random(),speed:0.0015+Math.random()*0.0025,edge}); }
+
+      const target=new THREE.Vector2(0,0);
+      wrap.addEventListener('mousemove',(e)=>{ const r=wrap.getBoundingClientRect(); target.x=((e.clientX-r.left)/r.width-0.5)*0.8; target.y=((e.clientY-r.top)/r.height-0.5)*0.8; });
+
+      gsap.from(nodes.map(n=>n.position),{ duration:1.4, stagger:0.01, x:(i)=>nodes[i].position.x*1.3, y:(i)=>nodes[i].position.y*1.3, z:(i)=>nodes[i].position.z*1.3, ease:'power2.out' });
+      gsap.from(nodes,{ duration:1.2, stagger:0.01, scale:0.5, ease:'back.out(1.7)' });
+
+      function tick(){
+        requestAnimationFrame(tick);
+        camera.position.x += (target.x*4 - camera.position.x) * 0.02;
+        camera.position.y += (target.y*4 - camera.position.y) * 0.02;
+        camera.lookAt(0,0,0);
+        for (const obj of particles){ if(!obj.edge) continue; obj.t += obj.speed; if (obj.t>1) { obj.t=0; obj.edge = links[Math.floor(Math.random()*links.length)] || obj.edge; } obj.p.position.lerpVectors(obj.edge.a.position, obj.edge.b.position, obj.t); }
+        scene.rotation.y += 0.0009; scene.rotation.x += 0.0002; renderer.render(scene,camera);
+      }
+      tick();
+    })();
+  </script>
+</body>
+</html>
